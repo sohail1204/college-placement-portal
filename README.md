@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# College Placement Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A comprehensive platform bridging the gap between students, college administration (TPO), and company HRs.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Students:** Manage profiles, upload resumes, apply for jobs, and receive notifications.
+- **Company HR:** Post jobs, review applications, and shortlist candidates using AI-powered matching.
+- **TPO/Admin:** Full access to manage users, jobs, applications, and oversee the placement process.
+- **AI Match Score:** Powered by Gemini AI, automatically scores and ranks student profiles against job requirements.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Backend:** Firebase (Authentication, Firestore, Storage, Cloud Functions)
+- **AI Integration:** Google Gemini Pro
 
-## Expanding the ESLint configuration
+## Setup Instructions
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1. Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v18 or higher)
+- Firebase CLI (`npm install -g firebase-tools`)
+- Google Cloud / Firebase account
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 2. Firebase Setup
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Create a new project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Authentication** (Email/Password).
+3. Enable **Firestore Database**.
+4. Enable **Firebase Storage**.
+5. Go to Project Settings -> Service Accounts -> Generate New Private Key (for Cloud Functions, if needed).
+6. Register a Web App in Firebase and copy the config.
+
+### 3. Environment Configuration
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file in the `functions` directory for the Gemini API:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 4. Running Locally
+
+**Frontend:**
+```bash
+npm install
+npm run dev
+```
+
+**Functions:**
+```bash
+cd functions
+npm install
+npm run build
+npm run serve
+```
+
+### 5. Deployment
+
+Build the frontend:
+```bash
+npm run build
+```
+
+Deploy everything to Firebase:
+```bash
+firebase deploy
 ```

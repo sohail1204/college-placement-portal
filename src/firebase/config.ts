@@ -6,12 +6,12 @@ import { getFunctions } from 'firebase/functions';
 import { getVertexAI } from '@firebase/vertexai-preview';
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDByTlY-koGFhfkEJWd8jbRjXuJqr2ggyA",
+  authDomain: "college-placement-portal-4a713.firebaseapp.com",
+  projectId: "college-placement-portal-4a713",
+  storageBucket: "college-placement-portal-4a713.appspot.com",
+  messagingSenderId: "580985975679",
+  appId: "1:580985975679:web:e62cc75b464ae9411d604a"
 };
 
 const app = initializeApp(firebaseConfig);
